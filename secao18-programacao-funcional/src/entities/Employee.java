@@ -2,11 +2,13 @@ package entities;
 
 public class Employee {
 	private String name;
-	private Double price;
+	private String email;
+	private Double salary;
 	
-	public Employee(String name, Double price) {
+	public Employee(String name, String email, Double salary) {
 		this.name = name;
-		this.price = price;
+		this.email = email;
+		this.salary = salary;
 	}
 
 	public String getName() {
@@ -17,20 +19,20 @@ public class Employee {
 		this.name = name;
 	}
 
-	public Double getPrice() {
-		return price;
+	public String getEmail() {
+		return email;
 	}
 
-	public void setPrice(Double price) {
-		this.price = price;
+	public void setEmail(String email) {
+		this.email = email;
 	}
-	
-	public Double salaryAnual() {
-		return this.price*12;
+
+	public Double getSalary() {
+		return salary;
 	}
 
 	@Override
 	public String toString() {
-		return this.name + ": R$ " + String.format("%.2f", this.price);
+		return "Employee [name=" + name + ", email=" + email + ", salary=" + salary + "]";
 	}
 }
